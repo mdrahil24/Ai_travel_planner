@@ -17,11 +17,12 @@ export default function LoginPage() {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-    // Auth handler integration in Supabase service
+    localStorage.setItem("user", JSON.stringify({ email: email || "user@example.com", name: name || "Traveler" }));
+    localStorage.setItem("isLoggedIn", "true");
     setTimeout(() => {
       setLoading(false);
       window.location.href = "/dashboard";
-    }, 1000);
+    }, 800);
   };
 
   return (
